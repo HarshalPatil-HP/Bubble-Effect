@@ -1,0 +1,89 @@
+/* Reset and Hide Default Cursor */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* Hides the standard mouse arrow */
+}
+
+body {
+    background-color: #111;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* --- CUSTOM CURSOR STYLES --- */
+
+/* The small white dot (Main Pointer) */
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: white;
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+/* The glowing ring (Follower) */
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #00ffcc; /* Neon Cyan */
+    border-radius: 50%;
+    z-index: 9998;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px #00ffcc; /* Glow effect */
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* --- BUBBLE TRAIL STYLES --- */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: fadeOut 1s linear forwards;
+}
+
+@keyframes fadeOut {
+    0% { 
+        opacity: 1; 
+        transform: translate(-50%, -50%) scale(1); 
+    }
+    100% { 
+        opacity: 0; 
+        transform: translate(-50%, -100%) scale(0); 
+    }
+}
+
+/* Text Styling */
+.content {
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: 3rem;
+    background: linear-gradient(to right, #00ffcc, #3399ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #888;
+}
